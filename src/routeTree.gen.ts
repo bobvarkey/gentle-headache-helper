@@ -9,25 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TacSafetyRouteImport } from './routes/tac-safety'
-import { Route as ProphylaxisRouteImport } from './routes/prophylaxis'
-import { Route as EdMigraineRouteImport } from './routes/ed-migraine'
-import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiagnosticRouteImport } from './routes/diagnostic'
+import { Route as EdMigraineRouteImport } from './routes/ed-migraine'
+import { Route as ProphylaxisRouteImport } from './routes/prophylaxis'
+import { Route as TacSafetyRouteImport } from './routes/tac-safety'
 
-const TacSafetyRoute = TacSafetyRouteImport.update({
-  id: '/tac-safety',
-  path: '/tac-safety',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProphylaxisRoute = ProphylaxisRouteImport.update({
-  id: '/prophylaxis',
-  path: '/prophylaxis',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EdMigraineRoute = EdMigraineRouteImport.update({
-  id: '/ed-migraine',
-  path: '/ed-migraine',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiagnosticRoute = DiagnosticRouteImport.update({
@@ -35,9 +25,19 @@ const DiagnosticRoute = DiagnosticRouteImport.update({
   path: '/diagnostic',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const EdMigraineRoute = EdMigraineRouteImport.update({
+  id: '/ed-migraine',
+  path: '/ed-migraine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProphylaxisRoute = ProphylaxisRouteImport.update({
+  id: '/prophylaxis',
+  path: '/prophylaxis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TacSafetyRoute = TacSafetyRouteImport.update({
+  id: '/tac-safety',
+  path: '/tac-safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -66,11 +66,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/diagnostic'
-    | '/ed-migraine'
-    | '/prophylaxis'
-    | '/tac-safety'
+    '/' | '/diagnostic' | '/ed-migraine' | '/prophylaxis' | '/tac-safety'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/diagnostic' | '/ed-migraine' | '/prophylaxis' | '/tac-safety'
   id:
@@ -92,25 +88,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tac-safety': {
-      id: '/tac-safety'
-      path: '/tac-safety'
-      fullPath: '/tac-safety'
-      preLoaderRoute: typeof TacSafetyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prophylaxis': {
-      id: '/prophylaxis'
-      path: '/prophylaxis'
-      fullPath: '/prophylaxis'
-      preLoaderRoute: typeof ProphylaxisRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ed-migraine': {
-      id: '/ed-migraine'
-      path: '/ed-migraine'
-      fullPath: '/ed-migraine'
-      preLoaderRoute: typeof EdMigraineRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/diagnostic': {
@@ -120,11 +102,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiagnosticRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/ed-migraine': {
+      id: '/ed-migraine'
+      path: '/ed-migraine'
+      fullPath: '/ed-migraine'
+      preLoaderRoute: typeof EdMigraineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prophylaxis': {
+      id: '/prophylaxis'
+      path: '/prophylaxis'
+      fullPath: '/prophylaxis'
+      preLoaderRoute: typeof ProphylaxisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tac-safety': {
+      id: '/tac-safety'
+      path: '/tac-safety'
+      fullPath: '/tac-safety'
+      preLoaderRoute: typeof TacSafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

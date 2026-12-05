@@ -23,6 +23,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
+import { ProphylaxisAlgorithm, BashQA } from "@/components/ProphylaxisAlgorithm";
 
 export const Route = createFileRoute("/prophylaxis")({
   head: () => ({
@@ -505,7 +506,11 @@ function Prophylaxis() {
         </div>
 
         {/* AAN/AHS 2026 UPDATE */}
+        <ProphylaxisAlgorithm />
+
         <AanAhsSection />
+
+        <BashQA />
 
 
         {/* FIRST LINE */}
