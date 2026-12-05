@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { DOSES } from "./ProphylaxisDoses";
 import { ListChecks, HelpCircle, RotateCcw, ChevronDown } from "lucide-react";
 
 const COMORBIDITIES = [
@@ -88,6 +89,12 @@ export function buildRecommendation({ comorb, pregnancy, pattern, prior }) {
   return { preferred, avoid, notes, review };
 }
 
+export function dosesFor(lines) {
+  const text = lines.join(" ").toLowerCase();
+  const keys = { erenumab: "erenumab", fremanezumab: "fremanezumab", galcanezumab: "galcanezumab", eptinezumab: "eptinezumab", atogepant: "atogepant", botox: "onabotulinumtoxina", propranolol: "propranolol", candesartan: "candesartan", amitriptyline: "amitriptyline", topiramate: "topiramate" };
+  return Object.entries(keys).filter(([, w]) => text.includes(w)).map(([k]) => DOSES[k]);
+}
+
 const STEPS = ["Comorbidities", "Pregnancy", "Pattern & duration", "Prior treatment"];
 
 function Chip({ active, onClick, children }) {
@@ -162,6 +169,12 @@ export function ProphylaxisAlgorithm() {
             <p className="text-sm font-semibold mb-2">Consider</p>
             <ul className="list-disc pl-5 text-sm space-y-1">{rec.preferred.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
+          {dosesFor(rec.preferred).length > 0 && (
+            <div className="rounded-xl border border-border p-4">
+              <p className="text-sm font-semibold mb-2">Doses</p>
+              <ul className="text-sm space-y-1">{dosesFor(rec.preferred).map((d) => <li key={d.name}><strong>{d.name}:</strong> {d.dose}</li>)}</ul>
+            </div>
+          )}
           {rec.avoid.length > 0 && (
             <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4">
               <p className="text-sm font-semibold mb-2 text-destructive">Avoid / caution</p>
